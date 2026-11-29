@@ -269,6 +269,7 @@ PROGRAM_ID_NAME: dict[int, str] = {
     0x43000000000000FF: "nxsh",
     0x4300000000000909: "NXGallery",
     0x430000000000ACDB: "sys-padlink",
+    0x524850534F53454D: "MESOSPHR",
     0x5600000000000000: "NXCord",
     0x690000000000000D: "sys-con",
     0x6900000000000420: "fs-patch",
