@@ -7,7 +7,7 @@ if TYPE_CHECKING:
     from kurisu import Kurisu
 
 ALLOWED_EXTENSIONS = ('.bin')
-MAX_FILE_SIZE = 1024 * 1024
+MAX_FILE_SIZE = 4 * 1024  # ~4KiB, should be sufficient
 FATAL_MAGIC = (b"AFE2", b"AFE1", b"AFE0")
 EXPECTED_X28_CANARY = 0xA55AF00DDEADCAFE
 
@@ -26,7 +26,6 @@ ERROR_DESCRIPTION = {
     0xFFE: "std::abort() Called",
 }
 
-# fill with potentially program ids
 PROGRAM_ID_NAME: dict[int, str] = {
     # Ninty Sysmodules
     0x0100000000000000: "fs",
@@ -42,17 +41,17 @@ PROGRAM_ID_NAME: dict[int, str] = {
     0x010000000000000A: "bus",
     0x010000000000000B: "bluetooth",
     0x010000000000000C: "bcat",
-    0x010000000000000D: "dmnt",              # Not currently present on retail, reimplemented by some homebrew
+    0x010000000000000D: "dmnt",                # Re-implemented by some homebrew
     0x010000000000000E: "friends",
     0x010000000000000F: "nifm",
     0x0100000000000010: "ptm",
-    #0x0100000000000011: "shell",             # Not currently present on retail
+    # 0x0100000000000011: "shell",             # Not currently present on retail
     0x0100000000000012: "bsdsocket",
     0x0100000000000013: "hid",
     0x0100000000000014: "audio",
     0x0100000000000015: "logmanager",
     0x0100000000000016: "wlan",
-    #0x0100000000000017: "cs",                # Not currently present on retail
+    # 0x0100000000000017: "cs",                # Not currently present on retail
     0x0100000000000018: "ldn",
     0x0100000000000019: "nvservices",
     0x010000000000001A: "pcv",
@@ -67,13 +66,13 @@ PROGRAM_ID_NAME: dict[int, str] = {
     0x0100000000000023: "am",
     0x0100000000000024: "ssl",
     0x0100000000000025: "nim",
-    #0x0100000000000026: "cec",               # Not currently present on retail
-    #0x0100000000000027: "tspm",              # Not currently present on retail
+    # 0x0100000000000026: "cec",               # Not currently present on retail
+    # 0x0100000000000027: "tspm",              # Not currently present on retail
     0x0100000000000028: "spl",
     0x0100000000000029: "lbl",
     0x010000000000002A: "btm",
     0x010000000000002B: "erpt",
-    #0x010000000000002C: "time",              # Not currently present on retail
+    # 0x010000000000002C: "time",              # Not currently present on retail
     0x010000000000002D: "vi",
     0x010000000000002E: "pctl",
     0x010000000000002F: "npns",
@@ -85,33 +84,33 @@ PROGRAM_ID_NAME: dict[int, str] = {
     0x0100000000000035: "grc",
     0x0100000000000036: "creport",
     0x0100000000000037: "ro",
-    #0x0100000000000038: "profiler",          # Not currently present on retail
+    # 0x0100000000000038: "profiler",          # Not currently present on retail
     0x0100000000000039: "sdb",
     0x010000000000003A: "migration",
     0x010000000000003B: "jit",
     0x010000000000003C: "jpegdec",
     0x010000000000003D: "safemode",
     0x010000000000003E: "olsc",
-    #0x010000000000003F: "dt",                # Not currently present on retail
-    #0x0100000000000040: "nd",                # Not currently present on retail
+    # 0x010000000000003F: "dt",                # Not currently present on retail
+    # 0x0100000000000040: "nd",                # Not currently present on retail
     0x0100000000000041: "ngct",
     0x0100000000000042: "pgl",
-    #0x0100000000000043: "?",                 # Not currently present on retail
-    #0x0100000000000044: "?",                 # Not currently present on retail
+    # 0x0100000000000043: "?",                 # Not currently present on retail
+    # 0x0100000000000044: "?",                 # Not currently present on retail
     0x0100000000000045: "omm",
     0x0100000000000046: "eth",
-    #0x0100000000000047: "?",                 # Not currently present on retail
-    #0x0100000000000048: "?",                 # Not currently present on retail
-    #0x0100000000000049: "?",                 # Not currently present on retail
-    #0x010000000000004A: "?",                 # Not currently present on retail
-    #0x010000000000004B: "?",                 # Not currently present on retail
-    #0x010000000000004C: "?",                 # Not currently present on retail
-    #0x010000000000004D: "?",                 # Not currently present on retail
-    #0x010000000000004E: "?",                 # Not currently present on retail
-    #0x010000000000004F: "?",                 # Not currently present on retail
+    # 0x0100000000000047: "?",                 # Not currently present on retail
+    # 0x0100000000000048: "?",                 # Not currently present on retail
+    # 0x0100000000000049: "?",                 # Not currently present on retail
+    # 0x010000000000004A: "?",                 # Not currently present on retail
+    # 0x010000000000004B: "?",                 # Not currently present on retail
+    # 0x010000000000004C: "?",                 # Not currently present on retail
+    # 0x010000000000004D: "?",                 # Not currently present on retail
+    # 0x010000000000004E: "?",                 # Not currently present on retail
+    # 0x010000000000004F: "?",                 # Not currently present on retail
     0x0100000000000050: "ngc",
-    #0x0100000000000051: "dmgr",              # Not currently present on retail
-    0x010000000000D609: "dmnt.gen2",         # Reimplemented by some homebrew
+    # 0x0100000000000051: "dmgr",              # Not currently present on retail
+    0x010000000000D609: "dmnt.gen2",           # Reimplemented by some homebrew
 
     # Ninty Applets
     0x0100000000001000: "qlaunch",
@@ -119,7 +118,7 @@ PROGRAM_ID_NAME: dict[int, str] = {
     0x0100000000001002: "cabinet",
     0x0100000000001003: "controller",
     0x0100000000001004: "dataErase",
-    0x0100000000001005: "error",             # The error *errored???*
+    0x0100000000001005: "error",               # The error *errored???*
     0x0100000000001006: "netConnect",
     0x0100000000001007: "playerSelect",
     0x0100000000001008: "swkbd",
@@ -128,66 +127,66 @@ PROGRAM_ID_NAME: dict[int, str] = {
     0x010000000000100B: "libAppletShop",
     0x010000000000100C: "overlayDisp",
     0x010000000000100D: "photoViewer",
-    #0x010000000000100E: "set",               # Not currently present on retail
+    # 0x010000000000100E: "set",               # Not currently present on retail
     0x010000000000100F: "LibAppletOff",
     0x0100000000001010: "LibAppletLns",
     0x0100000000001011: "LibAppletAuth",
     0x0100000000001012: "starter",
     0x0100000000001013: "myPage",
-    #0x0100000000001014: "PlayReport",        # Not currently present on retail
+    # 0x0100000000001014: "PlayReport",        # Not currently present on retail
     0x0100000000001015: "maintenance",
-    #0x0100000000001016: "?",                 # Not real program
-    #0x0100000000001017: "?",                 # Not real program
-    #0x0100000000001018: "?",                 # Not real program
-    #0x0100000000001019: "?",                 # Not real program
-    #0x010000000000101A: "gift",              # Not currently present on retail
-    #0x010000000000101B: "DummyECApplet",     # Not currently present on retail
-    #0x010000000000101C: "userMigration",     # Not currently present on retail
-    #0x010000000000101D: "EncounterSys",      # Not currently present on retail
-    #0x010000000000101E: "?",                 # Not real program
-    #0x010000000000101F: "?",                 # Not real program
-    #0x0100000000001020: "story",             # Not currently present on retail
-    #0x0100000000001021: "?",                 # Not real program
-    #0x0100000000001022: "?",                 # Not real program
-    #0x0100000000001023: "?",                 # Not real program
-    #0x0100000000001024: "?",                 # Not real program
-    #0x0100000000001025: "?",                 # Not real program
-    #0x0100000000001026: "?",                 # Not real program
-    #0x0100000000001027: "?",                 # Not real program
-    #0x0100000000001028: "?",                 # Not real program
-    #0x0100000000001029: "?",                 # Not real program
-    #0x010000000000102A: "?",                 # Not real program
-    #0x010000000000102B: "?",                 # Not real program
-    #0x010000000000102C: "?",                 # Not real program
-    #0x010000000000102D: "?",                 # Not real program
-    #0x010000000000102E: "?",                 # Not real program
-    #0x010000000000102F: "?",                 # Not real program
-    #0x0100000000001030: "?",                 # Not real program
-    #0x0100000000001031: "?",                 # Not real program
-    #0x0100000000001032: "?",                 # Not real program
-    #0x0100000000001033: "?",                 # Not real program
-    #0x0100000000001034: "?",                 # Not real program
-    #0x0100000000001035: "?",                 # Unused pid?
-    #0x0100000000001036: "?",                 # Unused pid?
-    #0x0100000000001037: "?",                 # Not real program
-    #0x0100000000001038: "sample",            # Not currently present on retail
-    #0x0100000000001039: "?",                 # Unused pid?
-    #0x010000000000103A: "?",                 # Unused pid?
-    #0x010000000000103B: "?",                 # Unused pid?
-    #0x010000000000103C: "?",                 # Not real program
-    #0x010000000000103D: "?",                 # Not real program
-    #0x010000000000103E: "?",                 # Not real program
-    #0x010000000000103F: "?",                 # Unused pid?
-    #0x0100000000001040: "?",                 # Unused pid?
-    #0x0100000000001041: "?",                 # Unused pid?
+    # 0x0100000000001016: "?",                 # Not real program
+    # 0x0100000000001017: "?",                 # Not real program
+    # 0x0100000000001018: "?",                 # Not real program
+    # 0x0100000000001019: "?",                 # Not real program
+    # 0x010000000000101A: "gift",              # Not currently present on retail
+    # 0x010000000000101B: "DummyECApplet",     # Not currently present on retail
+    # 0x010000000000101C: "userMigration",     # Not currently present on retail
+    # 0x010000000000101D: "EncounterSys",      # Not currently present on retail
+    # 0x010000000000101E: "?",                 # Not real program
+    # 0x010000000000101F: "?",                 # Not real program
+    # 0x0100000000001020: "story",             # Not currently present on retail
+    # 0x0100000000001021: "?",                 # Not real program
+    # 0x0100000000001022: "?",                 # Not real program
+    # 0x0100000000001023: "?",                 # Not real program
+    # 0x0100000000001024: "?",                 # Not real program
+    # 0x0100000000001025: "?",                 # Not real program
+    # 0x0100000000001026: "?",                 # Not real program
+    # 0x0100000000001027: "?",                 # Not real program
+    # 0x0100000000001028: "?",                 # Not real program
+    # 0x0100000000001029: "?",                 # Not real program
+    # 0x010000000000102A: "?",                 # Not real program
+    # 0x010000000000102B: "?",                 # Not real program
+    # 0x010000000000102C: "?",                 # Not real program
+    # 0x010000000000102D: "?",                 # Not real program
+    # 0x010000000000102E: "?",                 # Not real program
+    # 0x010000000000102F: "?",                 # Not real program
+    # 0x0100000000001030: "?",                 # Not real program
+    # 0x0100000000001031: "?",                 # Not real program
+    # 0x0100000000001032: "?",                 # Not real program
+    # 0x0100000000001033: "?",                 # Not real program
+    # 0x0100000000001034: "?",                 # Not real program
+    # 0x0100000000001035: "?",                 # Unused pid?
+    # 0x0100000000001036: "?",                 # Unused pid?
+    # 0x0100000000001037: "?",                 # Not real program
+    # 0x0100000000001038: "sample",            # Not currently present on retail
+    # 0x0100000000001039: "?",                 # Unused pid?
+    # 0x010000000000103A: "?",                 # Unused pid?
+    # 0x010000000000103B: "?",                 # Unused pid?
+    # 0x010000000000103C: "?",                 # Not real program
+    # 0x010000000000103D: "?",                 # Not real program
+    # 0x010000000000103E: "?",                 # Not real program
+    # 0x010000000000103F: "?",                 # Unused pid?
+    # 0x0100000000001040: "?",                 # Unused pid?
+    # 0x0100000000001041: "?",                 # Unused pid?
     0x0100000000001042: "systemWeb",
     0x0100000000001043: "openWeb",
-    #0x0100000000001044: "?",                 # Unused pid?
-    #0x0100000000001045: "?",                 # Unused pid?
-    #0x0100000000001046: "?",                 # Unused pid?
-    #0x0100000000001047: "?",                 # Unused pid?
+    # 0x0100000000001044: "?",                 # Unused pid?
+    # 0x0100000000001045: "?",                 # Unused pid?
+    # 0x0100000000001046: "?",                 # Unused pid?
+    # 0x0100000000001047: "?",                 # Unused pid?
     0x0100000000001048: "splay",
-    #0x0100000000001FFF: "EndOceanProgramId", # Last valid pid
+    # 0x0100000000001FFF: "EndOceanProgramId", # Last valid pid
 
     # Homebrew Sysmodules
     0x0000000000000123: "sysHaze",
@@ -273,7 +272,8 @@ PROGRAM_ID_NAME: dict[int, str] = {
     0x5600000000000000: "NXCord",
     0x690000000000000D: "sys-con",
     0x6900000000000420: "fs-patch",
-}   
+}
+
 
 class AmsFatalParser(commands.Cog):
     """
@@ -327,13 +327,13 @@ class AmsFatalParser(commands.Cog):
         major = (afsr1 >> 24) & 0xFF
         minor = (afsr1 >> 16) & 0xFF
         micro = (afsr1 >> 8) & 0xFF
-        #relstep = afsr1 & 0xFF # highkey only valid application is sdk
-        return f"{major}.{minor}.{micro}" #-{relstep}"
+        # relstep = afsr1 & 0xFF # highkey only valid application is sdk
+        return f"{major}.{minor}.{micro}"  # -{relstep}"
 
     @classmethod
     # "*this is where the fun begins~*"
     def parse_report(cls, data: bytes) -> dict | None:
-        if data[0:4] not in FATAL_MAGIC:
+        if len(data) < 0x150 or data[0:4] not in FATAL_MAGIC:
             return None
 
         # Unpack data
@@ -373,10 +373,10 @@ class AmsFatalParser(commands.Cog):
 
         # Derive stack dump
         dump_len = min(stack_dump_size, 0x100)
-        raw_dump = data[0x250 : 0x250 + dump_len]
+        raw_dump = data[0x250:0x250 + dump_len]
         dump_lines = []
         for offset in range(0, len(raw_dump), 16):
-            chunk = raw_dump[offset : offset + 16]
+            chunk = raw_dump[offset:offset + 16]
             hex_bytes = " ".join(f"{b:02X}" for b in chunk)
             dump_lines.append(f"{offset:02X}: {hex_bytes}")
 
@@ -394,26 +394,26 @@ class AmsFatalParser(commands.Cog):
         # Le error description
         desc_name = ERROR_DESCRIPTION.get(error_desc, "Unknown")
 
-        # To be used retrieved values 
+        # To be used retrieved values
         return {
-            "error_desc"    :   f"{desc_name} (0x{error_desc:04X})",
-            "error_result"  :   f"0x{x0:04X} ({cls.result_to_code(x0)})",
-            "program_id"    :   cls.programid_to_name(program_id),
-            "ams_version"   :   cls.prettify_afsr0(afsr0, magic_bytes),
-            "hos_version"   :   fw_str_version or cls.prettify_afsr1(afsr1, magic_bytes),
-            "report_id"     :   f"0x{report_id:X}",
-            "far"           :   cls.format_addr(far, module_base),
-            "module_base"   :   f"0x{module_base:X}",
-            "pc"            :   cls.format_addr(pc, module_base),
-            "lr"            :   cls.format_addr(lr, module_base),
-            "fp"            :   f"0x{fp:X}",
-            "sp"            :   f"0x{sp:X}",
-            "pstate"        :   f"0x{pstate:X}",
-            "esr"           :   f"0x{esr:X}",
-            "x28"           :   f"0x{x28:X}",
-            "is_x28_good"   :   is_x28_good,
-            "stack_trace"   :   "\n".join(stack_trace) if stack_trace else "Empty",
-            "stack_dump"    :   "\n".join(dump_lines) if dump_lines else "Empty",
+            "error_desc":       f"{desc_name} (0x{error_desc:04X})",
+            "error_result":     f"0x{x0:04X} ({cls.result_to_code(x0)})",
+            "program_id":       cls.programid_to_name(program_id),
+            "ams_version":      cls.prettify_afsr0(afsr0, magic_bytes),
+            "hos_version":      fw_str_version or cls.prettify_afsr1(afsr1, magic_bytes),
+            "report_id":        f"0x{report_id:X}",
+            "far":              cls.format_addr(far, module_base),
+            "module_base":      f"0x{module_base:X}",
+            "pc":               cls.format_addr(pc, module_base),
+            "lr":               cls.format_addr(lr, module_base),
+            "fp":               f"0x{fp:X}",
+            "sp":               f"0x{sp:X}",
+            "pstate":           f"0x{pstate:X}",
+            "esr":              f"0x{esr:X}",
+            "x28":              f"0x{x28:X}",
+            "is_x28_good":      is_x28_good,
+            "stack_trace":      "\n".join(stack_trace) if stack_trace else "Empty",
+            "stack_dump":       "\n".join(dump_lines) if dump_lines else "Empty",
         }
 
     # "*this is where the (user visible) begins~*"
@@ -425,7 +425,7 @@ class AmsFatalParser(commands.Cog):
 
         # Here we go
         for f in message.attachments:
-            if f.filename.lower().endswith(ALLOWED_EXTENSIONS) and f.size <= MAX_FILE_SIZE:
+            if f.filename.lower().startswith("report_") and f.filename.lower().endswith(ALLOWED_EXTENSIONS) and f.size <= MAX_FILE_SIZE:
                 async with self.bot.session.get(f.url) as req:
                     if req.status != 200:
                         continue
@@ -458,7 +458,7 @@ class AmsFatalParser(commands.Cog):
                 pointers = (
                     f"**PC:** `{parsed['pc']}`\n"
                     f"**LR:** `{parsed['lr']}`\n"
-                    #f"**FP:** `{parsed['fp']}` | **SP:** `{parsed['sp']}`"
+                    # f"**FP:** `{parsed['fp']}` | **SP:** `{parsed['sp']}`" # Too much verbosity
                 )
                 embed.add_field(name="Registers", value=pointers, inline=False)
 
@@ -474,6 +474,7 @@ class AmsFatalParser(commands.Cog):
 
                 # Finally, we give the embed
                 await message.reply(embed=embed)
+
 
 async def setup(bot):
     await bot.add_cog(AmsFatalParser(bot))
