@@ -308,7 +308,10 @@ class AmsFatalParser(commands.Cog):
 
     @staticmethod
     # Derive AMS Ver
-    def prettify_afsr0(afsr0: int) -> str:
+    def prettify_afsr0(afsr0: int, magic: bytes) -> str:
+        # Unsure about anything non-AFE2, will probably kaboom
+        if magic != b"AFE2" or afsr0 == 0:
+            return "Unknown"
         major = (afsr0 >> 16) & 0xFF
         minor = (afsr0 >> 8) & 0xFF
         micro = afsr0 & 0xFF
@@ -316,12 +319,15 @@ class AmsFatalParser(commands.Cog):
 
     @staticmethod
     # Derive HOS Ver
-    def prettify_afsr1(afsr1: int) -> str:
+    def prettify_afsr1(afsr1: int, magic: bytes) -> str:
+        # Unsure about anything non-AFE2, will probably kaboom
+        if magic != b"AFE2" or afsr1 == 0:
+            return "Unknown"
         major = (afsr1 >> 24) & 0xFF
         minor = (afsr1 >> 16) & 0xFF
         micro = (afsr1 >> 8) & 0xFF
-        relstep = afsr1 & 0xFF
-        return f"{major}.{minor}.{micro}-{relstep}"
+        #relstep = afsr1 & 0xFF # highkey only valid application is sdk
+        return f"{major}.{minor}.{micro}" #-{relstep}"
 
     @classmethod
     # "*this is where the fun begins~*"
@@ -373,12 +379,16 @@ class AmsFatalParser(commands.Cog):
             hex_bytes = " ".join(f"{b:02X}" for b in chunk)
             dump_lines.append(f"{offset:02X}: {hex_bytes}")
 
+        magic_bytes = data[0:4]
+
         # Le firmware
         fw_str_version = None
-        if len(data) >= 0x360:
-            fw_ver_raw = data[0x2F8:0x310].split(b"\x00", 1)[0]
+        if len(data) >= 0x468:
+            fw_ver_raw = data[0x450:0x468].split(b"\x00", 1)[0]
             if fw_ver_raw:
-                fw_str_version = fw_ver_raw.decode("utf-8", errors="replace")
+                decoded_fw = fw_ver_raw.decode("utf-8", errors="ignore").strip()
+                if decoded_fw and decoded_fw[0].isdigit():
+                    fw_str_version = decoded_fw
 
         # Le error description
         desc_name = ERROR_DESCRIPTION.get(error_desc, "Unknown")
@@ -388,8 +398,8 @@ class AmsFatalParser(commands.Cog):
             "error_desc"    :   f"{desc_name} (0x{error_desc:04X})",
             "error_result"  :   f"0x{x0:04X} ({cls.result_to_code(x0)})",
             "program_id"    :   cls.programid_to_name(program_id),
-            "ams_version"   :   cls.prettify_afsr0(afsr0),
-            "hos_version"   :   fw_str_version or cls.prettify_afsr1(afsr1),
+            "ams_version"   :   cls.prettify_afsr0(afsr0, magic_bytes),
+            "hos_version"   :   fw_str_version or cls.prettify_afsr1(afsr1, magic_bytes),
             "report_id"     :   f"0x{report_id:X}",
             "far"           :   cls.format_addr(far, module_base),
             "module_base"   :   f"0x{module_base:X}",
