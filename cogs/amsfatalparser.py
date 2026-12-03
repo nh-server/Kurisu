@@ -337,7 +337,7 @@ class AmsFatalParser(commands.Cog):
             return None
 
         # Unpack data
-        _, error_desc, program_id, gpr0 = struct.unpack_from("<4sIQQ", data, 0x00)
+        _, error_desc, program_id, = struct.unpack_from("<4sIQ", data, 0x00)
 
         # Picking out a few registers
         gprs = struct.unpack_from("<32Q", data, 0x10)
