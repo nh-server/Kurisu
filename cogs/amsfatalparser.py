@@ -7,7 +7,7 @@ if TYPE_CHECKING:
     from kurisu import Kurisu
 
 ALLOWED_EXTENSIONS = ('.bin')
-MAX_FILE_SIZE = 4 * 1024  # ~4KiB, should be sufficient
+MAX_FILE_SIZE = 0x450  # ~4KiB, should be sufficient
 FATAL_MAGIC = (b"AFE2", b"AFE1", b"AFE0")
 EXPECTED_X28_CANARY = 0xA55AF00DDEADCAFE
 
@@ -29,7 +29,6 @@ ERROR_DESCRIPTION = {
     0x00D: "FatfsFileOpen (emuMMC)",
     0x00E: "FatfsMemExhaustion (emuMMC)",
     0x00F: "InvalidEnum (emuMMC)",
-    
 
     # Ams Results politely borrowed from ams fusee_display.cpp
     0x100: "Instruction Abort",
@@ -432,7 +431,7 @@ class AmsFatalParser(commands.Cog):
         # if a bot user conveniently tries to trip this
         if message.author.bot:
             return
-            
+
         # Here we go
         for f in message.attachments:
             if f.filename.lower().startswith("report_") and f.filename.lower().endswith(ALLOWED_EXTENSIONS) and f.size <= MAX_FILE_SIZE:
@@ -446,8 +445,7 @@ class AmsFatalParser(commands.Cog):
                 if not parsed:
                     continue
 
-
-                if parsed['is_emummc']: 
+                if parsed['is_emummc']:
                     # Embed time
                     embed = discord.Embed(
                         title="Atmosphère (emuMMC) Fatal Error",
@@ -460,10 +458,10 @@ class AmsFatalParser(commands.Cog):
                 else:
                     # Embed time
                     embed = discord.Embed(
-                        title="Atmosphère (emuMMC) Fatal Error",
+                        title="Atmosphère Fatal Error",
                         description=f"From file `{f.filename}`",
-                        color=discord.Color.dark_red())
-                    
+                        color=discord.Color.red())
+
                     # Embed fields
                     embed.add_field(name="Program ID", value=f"`{parsed['program_id']}`", inline=True)
                     embed.add_field(name="Error Code", value=f"`{parsed['error_result']}`", inline=True)
