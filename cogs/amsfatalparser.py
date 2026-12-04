@@ -11,9 +11,27 @@ MAX_FILE_SIZE = 4 * 1024  # ~4KiB, should be sufficient
 FATAL_MAGIC = (b"AFE2", b"AFE1", b"AFE0")
 EXPECTED_X28_CANARY = 0xA55AF00DDEADCAFE
 
-# politely borrowed from ams fusee_display.cpp
 ERROR_DESCRIPTION = {
-    0x006: "UnknownVersion",
+    # emuMMC Results politely borrowed from emummc fatal.h
+    0x000: "InitMMC (emuMMC)",
+    0x001: "InitSD (emuMMC)",
+    0x002: "InvalidAccessor (emuMMC)",
+    0x003: "ReadNoAccessor (emuMMC)",
+    0x004: "WriteNoAccessor (emuMMC)",
+    0x005: "IoMappingLegacy (emuMMC)",
+    0x006: "UnknownVersion (emuMMC)",
+    0x007: "BadResult (emuMMC)",
+    0x008: "GetConfig (emuMMC)",
+    0x009: "OpenAccessor (emuMMC)",
+    0x00A: "CloseAccessor (emuMMC)",
+    0x00B: "IoMapping (emuMMC)",
+    0x00C: "FatfsMount (emuMMC)",
+    0x00D: "FatfsFileOpen (emuMMC)",
+    0x00E: "FatfsMemExhaustion (emuMMC)",
+    0x00F: "InvalidEnum (emuMMC)",
+    
+
+    # Ams Results politely borrowed from ams fusee_display.cpp
     0x100: "Instruction Abort",
     0x101: "Data Abort",
     0x102: "PC Misalignment",
@@ -333,11 +351,12 @@ class AmsFatalParser(commands.Cog):
     @classmethod
     # "*this is where the fun begins~*"
     def parse_report(cls, data: bytes) -> dict | None:
-        if len(data) < 0x150 or data[0:4] not in FATAL_MAGIC:
+        magic_bytes = data[0:4]
+        if len(data) < 0x150 or magic_bytes not in FATAL_MAGIC:
             return None
 
         # Unpack data
-        _, error_desc, program_id, = struct.unpack_from("<4sIQ", data, 0x00)
+        _, error_desc, program_id = struct.unpack_from("<4sIQ", data, 0x00)
 
         # Picking out a few registers
         gprs = struct.unpack_from("<32Q", data, 0x10)
@@ -380,19 +399,9 @@ class AmsFatalParser(commands.Cog):
             hex_bytes = " ".join(f"{b:02X}" for b in chunk)
             dump_lines.append(f"{offset:02X}: {hex_bytes}")
 
-        magic_bytes = data[0:4]
-
-        # Le firmware
-        fw_str_version = None
-        if len(data) >= 0x468:
-            fw_ver_raw = data[0x450:0x468].split(b"\x00", 1)[0]
-            if fw_ver_raw:
-                decoded_fw = fw_ver_raw.decode("utf-8", errors="ignore").strip()
-                if decoded_fw and decoded_fw[0].isdigit():
-                    fw_str_version = decoded_fw
-
         # Le error description
         desc_name = ERROR_DESCRIPTION.get(error_desc, "Unknown")
+        is_emummc = error_desc < 0x010 and b'AFE1' in magic_bytes
 
         # To be used retrieved values
         return {
@@ -400,9 +409,9 @@ class AmsFatalParser(commands.Cog):
             "error_result":     f"0x{x0:04X} ({cls.result_to_code(x0)})",
             "program_id":       cls.programid_to_name(program_id),
             "ams_version":      cls.prettify_afsr0(afsr0, magic_bytes),
-            "hos_version":      fw_str_version or cls.prettify_afsr1(afsr1, magic_bytes),
+            "hos_version":      cls.prettify_afsr1(afsr1, magic_bytes),
             "report_id":        f"0x{report_id:X}",
-            "far":              cls.format_addr(far, module_base),
+            "far":              f"0x{far:X}",
             "module_base":      f"0x{module_base:X}",
             "pc":               cls.format_addr(pc, module_base),
             "lr":               cls.format_addr(lr, module_base),
@@ -414,6 +423,7 @@ class AmsFatalParser(commands.Cog):
             "is_x28_good":      is_x28_good,
             "stack_trace":      "\n".join(stack_trace) if stack_trace else "Empty",
             "stack_dump":       "\n".join(dump_lines) if dump_lines else "Empty",
+            "is_emummc":        is_emummc,
         }
 
     # "*this is where the (user visible) begins~*"
@@ -422,7 +432,7 @@ class AmsFatalParser(commands.Cog):
         # if a bot user conveniently tries to trip this
         if message.author.bot:
             return
-
+            
         # Here we go
         for f in message.attachments:
             if f.filename.lower().startswith("report_") and f.filename.lower().endswith(ALLOWED_EXTENSIONS) and f.size <= MAX_FILE_SIZE:
@@ -436,41 +446,52 @@ class AmsFatalParser(commands.Cog):
                 if not parsed:
                     continue
 
-                # Embed time
-                embed = discord.Embed(
-                    title="Atmosphère Fatal Error",
-                    description=f"From file `{f.filename}`",
-                    color=discord.Color.red()
-                )
 
-                # Embed fields
-                embed.add_field(name="Program ID", value=f"`{parsed['program_id']}`", inline=True)
-                embed.add_field(name="Error Code", value=f"`{parsed['error_result']}`", inline=True)
-                embed.add_field(name="Report ID", value=f"`{parsed['report_id']}`", inline=True)
-                embed.add_field(name="Error Desc", value=f"`{parsed['error_desc']}`", inline=True)
-                embed.add_field(name="AMS Ver", value=f"`{parsed['ams_version']}`", inline=True)
-                embed.add_field(name="HOS Ver", value=f"`{parsed['hos_version']}`", inline=True)
-                embed.add_field(name="FAR", value=f"`{parsed['far']}`", inline=True)
-                embed.add_field(name="ESR/PSTATE", value=f"`{parsed['esr']}` / `{parsed['pstate']}`", inline=True)
-                embed.add_field(name="Module Base", value=f"`{parsed['module_base']}`", inline=True)
+                if parsed['is_emummc']: 
+                    # Embed time
+                    embed = discord.Embed(
+                        title="Atmosphère (emuMMC) Fatal Error",
+                        description=f"From file `{f.filename}`",
+                        color=discord.Color.dark_red())
 
-                # Embed pointers
-                pointers = (
-                    f"**PC:** `{parsed['pc']}`\n"
-                    f"**LR:** `{parsed['lr']}`\n"
-                    # f"**FP:** `{parsed['fp']}` | **SP:** `{parsed['sp']}`" # Too much verbosity
-                )
-                embed.add_field(name="Registers", value=pointers, inline=False)
+                    # Embed fields
+                    embed.add_field(name="Error Desc", value=f"`{parsed['error_desc']}`", inline=True)
 
-                # Embed trace
-                trace_text = parsed["stack_trace"]
-                if len(trace_text) > 1000:
-                    trace_text = trace_text[:990] + "\n..."
-                embed.add_field(name="Stack Trace", value=f"```\n{trace_text}\n```", inline=False)
+                else:
+                    # Embed time
+                    embed = discord.Embed(
+                        title="Atmosphère (emuMMC) Fatal Error",
+                        description=f"From file `{f.filename}`",
+                        color=discord.Color.dark_red())
+                    
+                    # Embed fields
+                    embed.add_field(name="Program ID", value=f"`{parsed['program_id']}`", inline=True)
+                    embed.add_field(name="Error Code", value=f"`{parsed['error_result']}`", inline=True)
+                    embed.add_field(name="Report ID", value=f"`{parsed['report_id']}`", inline=True)
+                    embed.add_field(name="Error Desc", value=f"`{parsed['error_desc']}`", inline=True)
+                    embed.add_field(name="AMS Ver", value=f"`{parsed['ams_version']}`", inline=True)
+                    embed.add_field(name="HOS Ver", value=f"`{parsed['hos_version']}`", inline=True)
+                    embed.add_field(name="FAR", value=f"`{parsed['far']}`", inline=True)
+                    embed.add_field(name="ESR/PSTATE", value=f"`{parsed['esr']}` / `{parsed['pstate']}`", inline=True)
+                    embed.add_field(name="Module Base", value=f"`{parsed['module_base']}`", inline=True)
 
-                # x28 register must be good!
-                if not parsed["is_x28_good"]:
-                    embed.add_field(name="x28", value=f"Expected: `0x{EXPECTED_X28_CANARY:016X}`, got: `{parsed['x28']}` (Shouldn't happen).", inline=True)
+                    # Embed pointers
+                    pointers = (
+                        f"**PC:** `{parsed['pc']}`\n"
+                        f"**LR:** `{parsed['lr']}`\n"
+                        # f"**FP:** `{parsed['fp']}` | **SP:** `{parsed['sp']}`" # Too much verbosity
+                    )
+                    embed.add_field(name="Registers", value=pointers, inline=False)
+
+                    # Embed trace
+                    trace_text = parsed["stack_trace"]
+                    if len(trace_text) > 1000:
+                        trace_text = trace_text[:990] + "\n..."
+                    embed.add_field(name="Stack Trace", value=f"```\n{trace_text}\n```", inline=False)
+
+                    # x28 register must be good!
+                    if not parsed["is_x28_good"]:
+                        embed.add_field(name="x28", value=f"Expected: `0x{EXPECTED_X28_CANARY:016X}`, got: `{parsed['x28']}` (Shouldn't happen).", inline=True)
 
                 # Finally, we give the embed
                 await message.reply(embed=embed)
