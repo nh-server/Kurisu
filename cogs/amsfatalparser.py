@@ -7,12 +7,12 @@ if TYPE_CHECKING:
     from kurisu import Kurisu
 
 ALLOWED_EXTENSIONS = ('.bin')
-MAX_FILE_SIZE = 0x450  # ~4KiB, should be sufficient
+MAX_FILE_SIZE = 0x450 # AFE2 maximum size as of now.
 FATAL_MAGIC = (b"AFE2", b"AFE1", b"AFE0")
 EXPECTED_X28_CANARY = 0xA55AF00DDEADCAFE
 
 ERROR_DESCRIPTION = {
-    # emuMMC Results politely borrowed from emummc fatal.h
+    # emuMMC Results politely borrowed from here: https://github.com/m4xw/emuMMC/blob/develop/source/utils/fatal.h#L21-L40.
     0x000: "InitMMC (emuMMC)",
     0x001: "InitSD (emuMMC)",
     0x002: "InvalidAccessor (emuMMC)",
@@ -30,7 +30,7 @@ ERROR_DESCRIPTION = {
     0x00E: "FatfsMemExhaustion (emuMMC)",
     0x00F: "InvalidEnum (emuMMC)",
 
-    # Ams Results politely borrowed from ams fusee_display.cpp
+    # Atmosphere results politely borrowed from here: https://github.com/Atmosphere-NX/Atmosphere/blob/master/fusee/program/source/fusee_display.cpp#L175-L200.
     0x100: "Instruction Abort",
     0x101: "Data Abort",
     0x102: "PC Misalignment",
