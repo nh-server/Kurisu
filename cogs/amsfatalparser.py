@@ -327,7 +327,7 @@ class AmsFatalParser(commands.Cog):
     @staticmethod
     # Derive AMS Ver
     def prettify_afsr0(afsr0: int, magic: bytes) -> str:
-        # Unsure about anything non-AFE2, will probably kaboom
+        # Prior to AFE2, (and including in some cases), the AFSR0 field contained what was actually in the AFSR0 register. According to documentation, this register is implementation defined, and since atmosphere/HOS doesn't use it, it will read 0.
         if magic != b"AFE2" or afsr0 == 0:
             return "Unknown"
         major = (afsr0 >> 16) & 0xFF
