@@ -7,7 +7,7 @@ if TYPE_CHECKING:
     from kurisu import Kurisu
 
 ALLOWED_EXTENSIONS = ('.bin')
-MAX_FILE_SIZE = 0x450 # AFE2 maximum size as of now.
+MAX_FILE_SIZE = 0x450  # AFE2 maximum size as of now.
 FATAL_MAGIC = (b"AFE2", b"AFE1", b"AFE0")
 EXPECTED_X28_CANARY = 0xA55AF00DDEADCAFE
 
