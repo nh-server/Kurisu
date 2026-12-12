@@ -68,7 +68,8 @@ cogs = (
     'cogs.server_logs',
     'cogs.titletxtparse',
     'cogs.slursearch',
-    'cogs.zeroban'
+    'cogs.zeroban',
+    'cogs.amsfatalparser'
 )
 
 DEBUG = False
