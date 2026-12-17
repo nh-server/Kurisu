@@ -84,14 +84,37 @@ class Loop(commands.Cog):
                     end = datetime(year=2099, month=1, day=1, tzinfo=self.bot.tz)
 
                 if now < end:
+                    # I doubt this would ever end up true, but should prevent an edge case
+                    if len(embed.fields) >= 24:
+                        embed.set_footer(text="List truncated, too many entries. Check the maintenance site for additional information.")
+                        break
+
                     entry_name = "{} {}: {}".format(
                         "Current" if begin <= now else "Upcoming",
                         descriptor,
                         entry["software_title"].replace(' <br />\r\n', ', ')
                     )
-                    if "services" in entry:
-                        entry_name += ", " + ', '.join(entry["services"])
+
+                    # This should in theory be a cleaner way of obtaining offending services that doesnt break
+                    if entry.get("services"):
+                        services_list = "\n".join(f"• {s.strip()}" for s in entry["services"])
+                        entry_desc += f"\n**Services:**\n{services_list}"
+
+                    # Nintendo moment future proofing 1 i hope
+                    if len(entry_name) > 256:
+                        entry_name = entry_name[:253] + "..."
+
+                    # Nintendo moment future proofing 2 i hope
+                    if len(entry_desc) > 1024:
+                        entry_desc = entry_desc[:1021] + "..."
+
+                    # Again, another edge case that will never really happen unless nintendo is very broken
+                    if len(embed) + len(entry_name) + len(entry_desc) > 5800:
+                        embed.set_footer(text="List truncated, too much text. Check the maintenance site for additional information.")
+                        break
+
                     embed.add_field(name=entry_name, value=entry_desc, inline=False)
+
         if len(embed.fields) == 0:
             embed.description = "No ongoing or upcoming maintenances."
         self.netinfo_embed = embed
