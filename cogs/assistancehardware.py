@@ -260,7 +260,7 @@ DEFAULT_POP = (
     "2. Unplug the camera and attempt boot, if it still pops:\n"
     "3. Unplug the top lcd ribbon: if it still pops:\n"
     "4. Unplug the bottom lcd ribbon, if it still pops:\n"
-    "5. Unplug everything but required, if it still pops:\n" 
+    "5. Unplug everything but required, if it still pops:\n"
     "6. Reseat every required ribbon, if it still pops:\n"
     "7. Likely misc ribbon or something else very bad."
 )
@@ -284,14 +284,17 @@ alt_pop = {
     ),
 }
 
+
 def resolve_console(name: str) -> str:
     """Normalize console name and resolve to alias if applicable."""
     normalized = name.strip().lower()
     return alias.get(normalized, normalized)
 
+
 def bit_warning(phrase: str) -> str:
     """Returns IFixit PH Bit warning inline"""
     return IFIXIT_PH_WARNING if "PH" in bits.get(phrase, "") else ""
+
 
 class AssistanceHardware(commands.Cog):
     """
@@ -385,6 +388,7 @@ class AssistanceHardware(commands.Cog):
         )
         embed.set_image(url=boards[device])
         await ctx.reply(embed=embed)
+
 
 add_md_files_as_commands(AssistanceHardware, join(AssistanceHardware.data_dir, 'hardware'),
                          namespace=AssistanceHardware.hardware)  # type: ignore
