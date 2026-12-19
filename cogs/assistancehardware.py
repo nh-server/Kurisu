@@ -234,11 +234,10 @@ bits = {
 
 valid_3ds = {'3ds', '3dsxl', 'new3ds', 'new3dsxl', '2ds', 'new2dsxl'}
 
-
-def is_3ds(dname: str) -> bool:
-    print("used")
-    device = alias.get(dname.lower(). dname.lower())
-    return device in valid_3ds
+def resolve_console(name: str) -> str:
+    """Normalize console name and resolve to alias if applicable."""
+    normalized = name.strip().lower()
+    return alias.get(normalized, normalized)
 
 class AssistanceHardware(commands.Cog):
     """
@@ -264,70 +263,54 @@ class AssistanceHardware(commands.Cog):
     @commands.command()
     async def fix(self, ctx: KurisuContext, console=''):
         """Links to one of multiple ifixit guides"""
-        console = console.lower()
-        if console in consoles.keys():
-            await simple_embed(ctx, consoles[console], color=discord.Color.blue())
-        elif console in alias.keys():
-            await simple_embed(ctx, consoles[alias[console]], color=discord.Color.blue())
+        device = resolve_console(console)
+        if device in consoles:
+            await simple_embed(ctx, consoles[device], color=discord.Color.blue())
         else:
-            await simple_embed(ctx, "Invalid console, see https://www.ifixit.com/Device/Game_Console",
-                               color=discord.Color.red())
+            await simple_embed(ctx, "Invalid console, see https://www.ifixit.com/Device/Game_Console", color=discord.Color.red())
 
     @commands.dynamic_cooldown(KurisuCooldown(1, 5), commands.BucketType.channel)
     @commands.command()
     async def board(self, ctx: KurisuContext, console: str = ""):
         """Board diagram for the given console."""
-        console = console.lower()
-        embed = discord.Embed(color=discord.Color.blue())
-
-        if console in boards.keys():
-            embed.set_image(url=boards[console])
-        elif console in alias.keys():
-            # Verify alias has a board (shared with all other commands)
-            if alias[console] in boards.keys():
-                embed.set_image(url=boards[alias[console]])
-            else:
-                embed.description = f'{ctx.author.mention}, Board options are `' + ', '.join(boards) + "`"
-                embed.color = discord.Color.red()
-                await ctx.send(embed=embed, delete_after=10)
-                return
-        else:
-            embed.description = f'{ctx.author.mention}, Board options are `' + ', '.join(boards) + "`"
-            embed.color = discord.Color.red()
+        device = resolve_console(console)
+        if device not in boards:
+            embed = discord.Embed(
+                description=f"{ctx.author.mention}, Board options are `{', '.join(boards)}",
+                color=discord.Color.red()
+            )
             await ctx.send(embed=embed, delete_after=10)
             return
 
-        if console in alias.keys():
-            embed.title = f"System: {title[alias[console]]}"
-        else:
-            embed.title = f"System: {title[console]}"
+        embed = discord.Embed(title=f"System: {title[device]}", color=discord.Color.blue())
+        embed.set_image(url=boards[device])
         await ctx.send(embed=embed)
 
     @commands.dynamic_cooldown(KurisuCooldown(1, 5), commands.BucketType.channel)
     @commands.command()
     async def bit(self, ctx: KurisuContext, console: str = ""):
         """Bit for the given console."""
-        console = console.lower()
-        warning = ""
-        if console in bits.keys():
-            if "PH" in bits[console]:
-                warning = "\n[Avoid using IFixit PH Bits](https://hardware.hacks.guide/wiki/Ifixit_Situation)"
-            await simple_embed(ctx, "The screwdriver bits you need are `" + bits[console] + "`" + warning, color=discord.Color.gold())
-        elif console in alias.keys():
-            if "PH" in bits[alias[console]]:
-                warning = "\n[Avoid using IFixit PH Bits](https://hardware.hacks.guide/wiki/Ifixit_Situation)"
-            if alias[console] in bits.keys():
-                await simple_embed(ctx, "The screwdriver bits you need are `" + bits[alias[console]] + "`" + warning, color=discord.Color.gold())
-            else:
-                await simple_embed(ctx, "The screwdriver bits you need are `" + "`", color=discord.Color.gold())
-        else:
-            await simple_embed(ctx, "Invalid console, Options are `" + ', '.join(bits) + "`", color=discord.Color.red())
+        device = resolve_console(console)
+        if device not in bits:
+            await simple_embed(
+                ctx,
+                f"Invalid console, Options are `{', '.join(bits)}`",
+                color=discord.Color.red()
+            )
+            return
+
+        warning = "\n[Avoid using IFixit PH Bits](https://hardware.hacks.guide/wiki/Ifixit_Situation)" if "PH" in bits[device] else ""
+        await simple_embed(
+            ctx,
+            f"The screwdriver bits you need are `{bits[device]}`{warning}",
+            color=discord.Color.gold()
+        )
 
     @commands.dynamic_cooldown(KurisuCooldown(1, 5), commands.BucketType.channel)
     @commands.command()
     async def pop(self, ctx: KurisuContext, console: str = ""):
         """Fix popping issue for the given console."""
-        device = alias.get(console.lower(), console.lower())
+        device = resolve_console(console)
 
         if device not in valid_3ds:
             embed = discord.Embed(
@@ -337,7 +320,7 @@ class AssistanceHardware(commands.Cog):
             await ctx.reply(embed=embed, delete_after=10)
             return
 
-        warning = "\n[Avoid using IFixit PH Bits](https://hacks.guide)" if "PH" in bits[device] else ""
+        warning = "\n[Avoid using IFixit PH Bits](https://hardware.hacks.guide/wiki/Ifixit_Situation)" if "PH" in bits[device] else ""
 
         embed = discord.Embed(
             title=f"System: {title[device]}",
