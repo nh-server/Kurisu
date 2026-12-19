@@ -255,6 +255,35 @@ valid_3ds = {'3ds', '3dsxl', 'new3ds', 'new3dsxl', '2ds', 'new2dsxl'}
 
 IFIXIT_PH_WARNING = "\n[Avoid using IFixit PH Bits](https://hardware.hacks.guide/wiki/Ifixit_Situation)"
 
+DEFAULT_POP = (
+    "1. Inspect the motherboard visually for anything weird like crooked ribbons/broken connectors, corrosion, etc.\n"
+    "2. Unplug the camera and attempt boot, if it still pops:\n"
+    "3. Unplug the top lcd ribbon: if it still pops:\n"
+    "4. Unplug the bottom lcd ribbon, if it still pops:\n"
+    "5. Unplug everything but required, if it still pops:\n" 
+    "6. Reseat every required ribbon, if it still pops:\n"
+    "7. Likely misc ribbon or something else very bad."
+)
+
+alt_pop = {
+    "2ds": (
+        "1. Inspect the motherboard visually for anything weird like crooked ribbons/broken connectors, corrosion, etc.\n"
+        "2. Unplug the camera and attempt boot, if it still pops:\n"
+        "3. Unplug both lcd data ribbons `(Both are required for the lcd to function)`, if it still pops:\n"
+        "4. Unplug everything but required, if it still pops:\n"
+        "5. Reseat every required ribbon, if it still pops:\n"
+        "6. Likely something else very bad."
+    ),
+    "new2dsxl": (
+        "1. Inspect the motherboard visually for anything weird like crooked ribbons/broken connectors, corrosion, etc.\n"
+        "2. Unplug the camera and attempt boot, if it still pops:\n"
+        "3. Unplug the bottom lcd ribbon `(The top lcd ribbon is required to boot)`, if it still pops:\n"
+        "4. Unplug everything but required, if it still pops:\n"
+        "5. Reseat every required ribbon, if it still pops:\n"
+        "6. Likely misc ribbon or something else very bad."
+    ),
+}
+
 def resolve_console(name: str) -> str:
     """Normalize console name and resolve to alias if applicable."""
     normalized = name.strip().lower()
@@ -344,19 +373,13 @@ class AssistanceHardware(commands.Cog):
             await ctx.reply(embed=embed, delete_after=10)
             return
 
+        steps = alt_pop.get(device, DEFAULT_POP)
         embed = discord.Embed(
             title=f"System: {title[device]}",
             color=discord.Color.blue(),
             description=(
                 f"To open the console you need: {bits[device]}{bit_warning(device)}\n"
-                "1. Inspect the motherboard visually for anything weird like crooked ribbons/broken connectors, corrosion, etc.\n"
-                "2. Unplug the camera and attempt boot, if it still pops:\n"
-                "3. Unplug the top lcd ribbon: if it still pops:\n"
-                "4. Unplug the bottom lcd ribbon, if it still pops:\n"
-                "5. Unplug everything but required, if it still pops:\n" 
-                "6. Reseat every required ribbon, if it still pops:\n"
-                "7. Likely misc ribbon or something else very bad.\n"
-                "> Notes: o2DS has 2 lcd ribbons but both are required for the lcd to function, and N2DSXL requires the top lcd ribbon to boot.\n\n"
+                f"{steps}\n\n"
                 f"If you need a guide, use this as *reference*, the screwdriver they tell you to use are wrong and the steps are questionable at best:\n{consoles[device]}"
             )
         )
