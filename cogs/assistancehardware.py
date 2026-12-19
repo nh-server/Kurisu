@@ -29,10 +29,10 @@ consoles = {
     'xbox1x': 'https://www.ifixit.com/Device/Xbox_One_X',
     'xboxseriess': 'https://www.ifixit.com/Device/Xbox_Series_S',
     'xboxseriesx': 'https://www.ifixit.com/Device/Xbox_Series_X',
+
     # Nintendo
     'nes': 'https://www.ifixit.com/Device/Nintendo_Entertainment_System',
     'snes': 'https://www.ifixit.com/Device/Super_Nintendo',
-    'xbox360s': 'https://www.ifixit.com/Device/Xbox_360_S',
     'n64': 'https://www.ifixit.com/Device/Nintendo_64',
     'gamecube': 'https://www.ifixit.com/Device/Nintendo_GameCube',
     'famicondisk': 'https://www.ifixit.com/Device/Nintendo_Famicom_Disk_System',
@@ -66,6 +66,7 @@ consoles = {
     'gameboylight': 'https://www.ifixit.com/Device/Game_Boy_Light',
     "joycon2": "https://www.ifixit.com/Device/Nintendo_Switch_2_Joy-Con",
     "switch2": "https://www.ifixit.com/Device/Nintendo_Switch_2",
+
     # Sega
     'segacd': 'https://www.ifixit.com/Device/Sega_CD',
     'dreamcast': 'https://www.ifixit.com/Device/Sega_Dreamcast',
@@ -77,6 +78,7 @@ consoles = {
     'mastersystem': 'https://www.ifixit.com/Device/Sega_Master_System',
     'mastersystem2': 'https://www.ifixit.com/Device/Sega_Master_System_II',
     'nomad': 'https://www.ifixit.com/Device/Sega_Nomad',
+
     # Sony
     'playstation': 'https://www.ifixit.com/Device/PlayStation',
     'playstation2': 'https://www.ifixit.com/Device/PlayStation_2',
@@ -100,59 +102,49 @@ consoles = {
     'psp2000': 'https://www.ifixit.com/Device/PSP_2000',
     'psp3000': 'https://www.ifixit.com/Device/PSP_3000',
     'pspgo': 'https://www.ifixit.com/Device/PSP_Go',
+
     # Steam
     'steamdeck': 'https://www.ifixit.com/Device/Steam_Deck',
     'steamdeckoled': 'https://www.ifixit.com/Device/Steam_Deck_OLED',
+
     # Misc
     'wonderswan': 'https://www.ifixit.com/Device/Bandai_WonderSwan',
     'rog-ally': 'https://www.ifixit.com/Device/Asus_ROG_Ally',
 }
 # Key must be lower case
 alias = {
+    # Microsoft
     "xboxone": "xbox1",
     "xbox1sd": "xbox1sdigital",
-    "wiifam": "wiifamily",
+
+    # Nintendo (Home)
     "cube": "gamecube",
+    "rvl": "wii",
+    "wiifam": "wiifamily",
     "mini": "wiimini",
+    "cafe": "wiiu",
+    "wup": "wiiu",
+
+    # Nintendo (GB* / Watch)
     "watch": "gamewatch",
     "gb": "gameboy",
+    "dmg": "gameboy",
     "gba": "gameboyadvance",
+    "agb": "gameboyadvance",
     "gbsp": "gameboyadvancesp",
     "sp": "gameboyadvancesp",
+    "ags": "gameboyadvancesp",
     "gbc": "gameboycolor",
     "color": "gameboycolor",
+    "cgb": "gameboycolor",
+    "light": "gameboypocket",
+    "mgb": "gameboypocket",
+    "pocket": "gameboypocket",
     "gbm": "gameboymicro",
     "micro": "gameboymicro",
-    "pocket": "gameboypocket",
-    "mgb": "gameboypocket",
-    "light": "gameboypocket",
-    "o3dsxl": "3dsxl",
-    "n3ds": "new3ds",
-    "n3dsxl": "new3dsxl",
-    "red": "new3dsxl",
-    "n2dsxl": "new2dsxl",
-    "switcho": "switcholed",
-    "oled": "switcholed",
-    "lite": "switchlite",
-    "gg": "gamegear",
-    "ms": "mastersystem",
-    "ps1": "playstation",
-    "ps2": "playstation2",
-    "ps3": "playstation3",
-    "ps4": "playstation4",
-    "ps5": "playstation5",
-    "ps1slim": "playstationslim",
-    "ps2slim": "playstation2slim",
-    "ps3slim": "playstation3slim",
-    "ps4slim": "playstation4slim",
-    "ps5slim": "playstation5slim",
-    "swan": "wonderswan",
-    "ally": "rog-ally",
-    "dmg": "gameboy",
-    "agb": "gameboyadvance",
-    "ags": "gameboyadvancesp",
-    "cgb": "gameboycolor",
     "oxy": "gameboymicro",
+
+    # Nintendo (*DS*)
     "ntr": "ds",
     "dsl": "dslite",
     "usg": "dslite",
@@ -162,22 +154,50 @@ alias = {
     "ftr": "2ds",
     "o3ds": "3ds",
     "ctr": "3ds",
+    "o3dsxl": "3dsxl",
     "spr": "3dsxl",
+    "n3ds": "new3ds",
     "ktr": "new3ds",
+    "n3dsxl": "new3dsxl",
     "red": "new3dsxl",
+    "n2dsxl": "new2dsxl",
     "jan": "new2dsxl",
+
+    # Nintendo (Switch*)
     "nx": "switch",
     "ns": "switch",
     "hac": "switch",
+    "lite": "switchlite",
     "hdh": "switchlite",
+    "switcho": "switcholed",
+    "oled": "switcholed",
     "heg": "switcholed",
     "procon": "procontroller",
     "joycons": "joycon",
-    "wup": "wiiu",
-    "rvl": "wii",
     "bee": "switch2",
+    "osm": "switch2",
     "s2": "switch2",
-    "joycons2": "joycon2"
+    "joycons2": "joycon2",
+
+    # Sega
+    "gg": "gamegear",
+    "ms": "mastersystem",
+
+    # Sony
+    "ps1": "playstation",
+    "ps1slim": "playstationslim",
+    "ps2": "playstation2",
+    "ps2slim": "playstation2slim",
+    "ps3": "playstation3",
+    "ps3slim": "playstation3slim",
+    "ps4": "playstation4",
+    "ps4slim": "playstation4slim",
+    "ps5": "playstation5",
+    "ps5slim": "playstation5slim",
+
+    # Misc
+    "swan": "wonderswan",
+    "ally": "rog-ally",
 }
 
 boards = {
@@ -215,6 +235,7 @@ bits = {
     "dslite": "Y00, JIS 00",
     "dsi": "JIS 00",
     "dsixl": "JIS 00",
+    "wiiu": "Y0, PH0, PH00",
     "3ds": "JIS 00",
     "3dsxl": "JIS 00",
     "2ds": "JIS 00",
@@ -230,16 +251,49 @@ bits = {
 }
 
 
-valid_3ds = ['3ds', '3dsxl', 'new3ds', 'new3dsxl', '2ds', 'new2dsxl']
+valid_3ds = {'3ds', '3dsxl', 'new3ds', 'new3dsxl', '2ds', 'new2dsxl'}
+
+IFIXIT_PH_WARNING = "\n[Avoid using IFixit PH Bits](https://hardware.hacks.guide/wiki/Ifixit_Situation)"
+
+DEFAULT_POP = (
+    "1. Inspect the motherboard visually for anything weird like crooked ribbons/broken connectors, corrosion, etc.\n"
+    "2. Unplug the camera and attempt boot, if it still pops:\n"
+    "3. Unplug the top lcd ribbon: if it still pops:\n"
+    "4. Unplug the bottom lcd ribbon, if it still pops:\n"
+    "5. Unplug everything but required, if it still pops:\n"
+    "6. Reseat every required ribbon, if it still pops:\n"
+    "7. Likely misc ribbon or something else very bad."
+)
+
+alt_pop = {
+    "2ds": (
+        "1. Inspect the motherboard visually for anything weird like crooked ribbons/broken connectors, corrosion, etc.\n"
+        "2. Unplug the camera and attempt boot, if it still pops:\n"
+        "3. Unplug both lcd data ribbons `(Both are required for the lcd to function)`, if it still pops:\n"
+        "4. Unplug everything but required, if it still pops:\n"
+        "5. Reseat every required ribbon, if it still pops:\n"
+        "6. Likely something else very bad."
+    ),
+    "new2dsxl": (
+        "1. Inspect the motherboard visually for anything weird like crooked ribbons/broken connectors, corrosion, etc.\n"
+        "2. Unplug the camera and attempt boot, if it still pops:\n"
+        "3. Unplug the bottom lcd ribbon `(The top lcd ribbon is required to boot)`, if it still pops:\n"
+        "4. Unplug everything but required, if it still pops:\n"
+        "5. Reseat every required ribbon, if it still pops:\n"
+        "6. Likely misc ribbon or something else very bad."
+    ),
+}
 
 
-def is_3ds(dname):
-    try:
-        if dname in valid_3ds or alias[dname] in valid_3ds:
-            return True
-        return False
-    except:
-        return False
+def resolve_console(name: str) -> str:
+    """Normalize console name and resolve to alias if applicable."""
+    normalized = name.strip().lower()
+    return alias.get(normalized, normalized)
+
+
+def bit_warning(phrase: str) -> str:
+    """Returns IFixit PH Bit warning inline"""
+    return IFIXIT_PH_WARNING if "PH" in bits.get(phrase, "") else ""
 
 
 class AssistanceHardware(commands.Cog):
@@ -266,116 +320,74 @@ class AssistanceHardware(commands.Cog):
     @commands.command()
     async def fix(self, ctx: KurisuContext, console=''):
         """Links to one of multiple ifixit guides"""
-        console = console.lower()
-        if console in consoles.keys():
-            await simple_embed(ctx, consoles[console], color=discord.Color.blue())
-        elif console in alias.keys():
-            await simple_embed(ctx, consoles[alias[console]], color=discord.Color.blue())
+        device = resolve_console(console)
+        if device in consoles:
+            await simple_embed(ctx, consoles[device], color=discord.Color.blue())
         else:
-            await simple_embed(ctx, "Invalid console, see https://www.ifixit.com/Device/Game_Console",
-                               color=discord.Color.red())
+            await simple_embed(ctx, "Invalid console, see https://www.ifixit.com/Device/Game_Console", color=discord.Color.red())
 
     @commands.dynamic_cooldown(KurisuCooldown(1, 5), commands.BucketType.channel)
     @commands.command()
     async def board(self, ctx: KurisuContext, console: str = ""):
         """Board diagram for the given console."""
-        console = console.lower()
-        embed = discord.Embed(color=discord.Color.blue())
-
-        if console in boards.keys():
-            embed.set_image(url=boards[console])
-        elif console in alias.keys():
-            # Verify alias has a board (shared with all other commands)
-            if alias[console] in boards.keys():
-                embed.set_image(url=boards[alias[console]])
-            else:
-                embed.description = f'{ctx.author.mention}, Board options are `' + ', '.join(boards) + "`"
-                embed.color = discord.Color.red()
-                await ctx.send(embed=embed, delete_after=10)
-                return
-        else:
-            embed.description = f'{ctx.author.mention}, Board options are `' + ', '.join(boards) + "`"
-            embed.color = discord.Color.red()
+        device = resolve_console(console)
+        if device not in boards:
+            embed = discord.Embed(
+                description=f"{ctx.author.mention}, Board options are `{', '.join(boards)}",
+                color=discord.Color.red()
+            )
             await ctx.send(embed=embed, delete_after=10)
             return
 
-        if console in alias.keys():
-            embed.title = f"System: {title[alias[console]]}"
-        else:
-            embed.title = f"System: {title[console]}"
+        embed = discord.Embed(title=f"System: {title[device]}", color=discord.Color.blue())
+        embed.set_image(url=boards[device])
         await ctx.send(embed=embed)
 
     @commands.dynamic_cooldown(KurisuCooldown(1, 5), commands.BucketType.channel)
     @commands.command()
     async def bit(self, ctx: KurisuContext, console: str = ""):
         """Bit for the given console."""
-        console = console.lower()
-        warning = ""
-        if console in bits.keys():
-            if "PH" in bits[console]:
-                warning = "\n[Avoid using IFixit PH Bits](https://hardware.hacks.guide/wiki/Ifixit_Situation)"
-            await simple_embed(ctx, "The screwdriver bits you need are `" + bits[console] + "`" + warning, color=discord.Color.gold())
-        elif console in alias.keys():
-            if "PH" in bits[alias[console]]:
-                warning = "\n[Avoid using IFixit PH Bits](https://hardware.hacks.guide/wiki/Ifixit_Situation)"
-            if alias[console] in bits.keys():
-                await simple_embed(ctx, "The screwdriver bits you need are `" + bits[alias[console]] + "`" + warning, color=discord.Color.gold())
-            else:
-                await simple_embed(ctx, "The screwdriver bits you need are `" + "`", color=discord.Color.gold())
-        else:
-            await simple_embed(ctx, "Invalid console, Options are `" + ', '.join(bits) + "`", color=discord.Color.red())
+        device = resolve_console(console)
+        if device not in bits:
+            await simple_embed(
+                ctx,
+                f"Invalid console, Options are `{', '.join(bits)}`",
+                color=discord.Color.red()
+            )
+            return
+
+        await simple_embed(
+            ctx,
+            f"The screwdriver bits you need are `{bits[device]}`{bit_warning(device)}",
+            color=discord.Color.gold()
+        )
 
     @commands.dynamic_cooldown(KurisuCooldown(1, 5), commands.BucketType.channel)
     @commands.command()
     async def pop(self, ctx: KurisuContext, console: str = ""):
-        """Fix popping issue for the given console. """
-        console = console.lower()
-        embed = discord.Embed(color=discord.Color.blue())
+        """Fix popping issue for the given console."""
+        device = resolve_console(console)
 
-        if not is_3ds(console):
-            embed.description = f'{ctx.author.mention}, Valid options are `' + ', '.join(valid_3ds) + "`"
-            embed.color = discord.Color.red()
-            await ctx.send(embed=embed, delete_after=10)
+        if device not in valid_3ds:
+            embed = discord.Embed(
+                description=f"{ctx.author.mention}, Valid options are `{', '.join(valid_3ds)}",
+                color=discord.Color.red(),
+            )
+            await ctx.reply(embed=embed, delete_after=10)
             return
 
-        if console in boards.keys():
-            embed.set_image(url=boards[console])
-
-        elif console in alias.keys():
-            if alias[console] in boards.keys():
-                embed.set_image(url=boards[alias[console]])
-
-            else:
-                embed.description = f'{ctx.author.mention}, Valid options are `' + ', '.join(valid_3ds) + "`"
-                embed.color = discord.Color.red()
-                await ctx.send(embed=embed, delete_after=10)
-                return
-
-        else:
-            embed.description = f'{ctx.author.mention}, Valid options are `' + ', '.join(valid_3ds) + "`"
-            embed.color = discord.Color.red()
-            await ctx.send(embed=embed, delete_after=10)
-            return
-
-        if console in alias.keys():
-            embed.title = f"System: {title[alias[console]]}"
-            if "PH" in bits[alias[console]]:
-                warning = "[Avoid using IFixit PH Bits](https://hardware.hacks.guide/wiki/Ifixit_Situation)"
-                embed.description = f"To open the console you need: {bits[alias[console]]}\n{warning}\n1. Inspect the motherboard visually for anything weird like crooked ribbons/broken connectors, corrosion, etc.\n2. Unplug the camera and attempt boot, if it still pops:\n3. Unplug the top lcd ribbon, if it still pops:\n4. Unplug the bottom lcd ribbon, if it still pops:\n5. Unplug everything but required, if it still pops:\n6. Reseat every required ribbon if it still pops:\n7. Likely misc ribbon or something else very bad.\n> Notes: o2DS has 2 lcd ribbons but both are required for the lcd to function, and N2DSXL requires the top lcd ribbon to boot.\n\nIf you need a guide, use this as *reference*, the screwdriver they tell you to use are wrong and the steps are questionable at best:\n{consoles[alias[console]]}"
-
-            else:
-                embed.description = f"To open the console you need: {bits[alias[console]]}\n1. Inspect the motherboard visually for anything weird like crooked ribbons/broken connectors, corrosion, etc.\n2. Unplug the camera and attempt boot, if it still pops:\n3. Unplug the top lcd ribbon, if it still pops:\n4. Unplug the bottom lcd ribbon, if it still pops:\n5. Unplug everything but required, if it still pops:\n6. Reseat every required ribbon if it still pops:\n7. Likely misc ribbon or something else very bad.\n> Notes: o2DS has 2 lcd ribbons but both are required for the lcd to function, and N2DSXL requires the top lcd ribbon to boot.\n\nIf you need a guide, use this as *reference*, the screwdriver they tell you to use are wrong and the steps are questionable at best:\n{consoles[alias[console]]}"
-
-        else:
-            embed.title = f"System: {title[console]}"
-            if "PH" in bits[console]:
-                warning = "[Avoid using IFixit PH Bits](https://hardware.hacks.guide/wiki/Ifixit_Situation)"
-                embed.description = f"To open the console you need: {bits[console]}\n{warning}\n1. Inspect the motherboard visually for anything weird like crooked ribbons/broken connectors, corrosion, etc.\n2. Unplug the camera and attempt boot, if it still pops:\n3. Unplug the top lcd ribbon, if it still pops:\n4. Unplug the bottom lcd ribbon, if it still pops:\n5. Unplug everything but required, if it still pops:\n6. Reseat every required ribbon if it still pops:\n7. Likely misc ribbon or something else very bad.\n> Notes: o2DS has 2 lcd ribbons but both are required for the lcd to function, and N2DSXL requires the top lcd ribbon to boot.\n\nIf you need a guide, use this as *reference*, the screwdriver they tell you to use are wrong and the steps are questionable at best:\n{consoles[console]}"
-
-            else:
-                embed.description = f"To open the console you need: {bits[console]}\n1. Inspect the motherboard visually for anything weird like crooked ribbons/broken connectors, corrosion, etc.\n2. Unplug the camera and attempt boot, if it still pops:\n3. Unplug the top lcd ribbon, if it still pops:\n4. Unplug the bottom lcd ribbon, if it still pops:\n5. Unplug everything but required, if it still pops:\n6. Reseat every required ribbon if it still pops:\n7. Likely misc ribbon or something else very bad.\n> Notes: o2DS has 2 lcd ribbons but both are required for the lcd to function, and N2DSXL requires the top lcd ribbon to boot.\n\nIf you need a guide, use this as *reference*, the screwdriver they tell you to use are wrong and the steps are questionable at best:\n{consoles[console]}"
-
-        await ctx.send(embed=embed)
+        steps = alt_pop.get(device, DEFAULT_POP)
+        embed = discord.Embed(
+            title=f"System: {title[device]}",
+            color=discord.Color.blue(),
+            description=(
+                f"To open the console you need: {bits[device]}{bit_warning(device)}\n"
+                f"{steps}\n\n"
+                f"If you need a guide, use this as *reference*, the screwdriver they tell you to use are wrong and the steps are questionable at best:\n{consoles[device]}"
+            )
+        )
+        embed.set_image(url=boards[device])
+        await ctx.reply(embed=embed)
 
 
 add_md_files_as_commands(AssistanceHardware, join(AssistanceHardware.data_dir, 'hardware'),
