@@ -29,10 +29,10 @@ consoles = {
     'xbox1x': 'https://www.ifixit.com/Device/Xbox_One_X',
     'xboxseriess': 'https://www.ifixit.com/Device/Xbox_Series_S',
     'xboxseriesx': 'https://www.ifixit.com/Device/Xbox_Series_X',
+
     # Nintendo
     'nes': 'https://www.ifixit.com/Device/Nintendo_Entertainment_System',
     'snes': 'https://www.ifixit.com/Device/Super_Nintendo',
-    'xbox360s': 'https://www.ifixit.com/Device/Xbox_360_S',
     'n64': 'https://www.ifixit.com/Device/Nintendo_64',
     'gamecube': 'https://www.ifixit.com/Device/Nintendo_GameCube',
     'famicondisk': 'https://www.ifixit.com/Device/Nintendo_Famicom_Disk_System',
@@ -66,6 +66,7 @@ consoles = {
     'gameboylight': 'https://www.ifixit.com/Device/Game_Boy_Light',
     "joycon2": "https://www.ifixit.com/Device/Nintendo_Switch_2_Joy-Con",
     "switch2": "https://www.ifixit.com/Device/Nintendo_Switch_2",
+
     # Sega
     'segacd': 'https://www.ifixit.com/Device/Sega_CD',
     'dreamcast': 'https://www.ifixit.com/Device/Sega_Dreamcast',
@@ -77,6 +78,7 @@ consoles = {
     'mastersystem': 'https://www.ifixit.com/Device/Sega_Master_System',
     'mastersystem2': 'https://www.ifixit.com/Device/Sega_Master_System_II',
     'nomad': 'https://www.ifixit.com/Device/Sega_Nomad',
+
     # Sony
     'playstation': 'https://www.ifixit.com/Device/PlayStation',
     'playstation2': 'https://www.ifixit.com/Device/PlayStation_2',
@@ -100,85 +102,102 @@ consoles = {
     'psp2000': 'https://www.ifixit.com/Device/PSP_2000',
     'psp3000': 'https://www.ifixit.com/Device/PSP_3000',
     'pspgo': 'https://www.ifixit.com/Device/PSP_Go',
+
     # Steam
     'steamdeck': 'https://www.ifixit.com/Device/Steam_Deck',
     'steamdeckoled': 'https://www.ifixit.com/Device/Steam_Deck_OLED',
+
     # Misc
     'wonderswan': 'https://www.ifixit.com/Device/Bandai_WonderSwan',
     'rog-ally': 'https://www.ifixit.com/Device/Asus_ROG_Ally',
 }
 # Key must be lower case
 alias = {
+    # Microsoft
     "xboxone": "xbox1",
     "xbox1sd": "xbox1sdigital",
-    "wiifam": "wiifamily",
+
+    # Nintendo (Home)
     "cube": "gamecube",
+    "rvl": "wii",
+    "wiifam": "wiifamily",
     "mini": "wiimini",
+    "cafe": "wiiu",
+    "wup": "wiiu",
+
+    # Nintendo (GB* / Watch)
     "watch": "gamewatch",
     "gb": "gameboy",
+    "dmg": "gameboy",
     "gba": "gameboyadvance",
+    "agb": "gameboyadvance",
     "gbsp": "gameboyadvancesp",
     "sp": "gameboyadvancesp",
+    "ags": "gameboyadvancesp",
     "gbc": "gameboycolor",
     "color": "gameboycolor",
+    "cgb": "gameboycolor",
+    "light": "gameboypocket",
+    "mgb": "gameboypocket",
+    "pocket": "gameboypocket",
     "gbm": "gameboymicro",
     "micro": "gameboymicro",
-    "pocket": "gameboypocket",
-    "mgb": "gameboypocket",
-    "light": "gameboypocket",
-    "o3dsxl": "3dsxl",
-    "n3ds": "new3ds",
-    "n3dsxl": "new3dsxl",
-    "red": "new3dsxl",
-    "n2dsxl": "new2dsxl",
-    "switcho": "switcholed",
-    "oled": "switcholed",
-    "lite": "switchlite",
-    "gg": "gamegear",
-    "ms": "mastersystem",
-    "ps1": "playstation",
-    "ps2": "playstation2",
-    "ps3": "playstation3",
-    "ps4": "playstation4",
-    "ps5": "playstation5",
-    "ps1slim": "playstationslim",
-    "ps2slim": "playstation2slim",
-    "ps3slim": "playstation3slim",
-    "ps4slim": "playstation4slim",
-    "ps5slim": "playstation5slim",
-    "swan": "wonderswan",
-    "ally": "rog-ally",
-    "dmg": "gameboy",
-    "agb": "gameboyadvance",
-    "ags": "gameboyadvancesp",
-    "cgb": "gameboycolor",
     "oxy": "gameboymicro",
+
+    # Nintendo (*DS*)
     "ntr": "ds",
     "dsl": "dslite",
     "usg": "dslite",
-    "cafe": "wiiu",
     "twl": "dsi",
     "utl": "dsixl",
     "o2ds": "2ds",
     "ftr": "2ds",
     "o3ds": "3ds",
     "ctr": "3ds",
+    "o3dsxl": "3dsxl",
     "spr": "3dsxl",
+    "n3ds": "new3ds",
     "ktr": "new3ds",
+    "n3dsxl": "new3dsxl",
     "red": "new3dsxl",
+    "n2dsxl": "new2dsxl",
     "jan": "new2dsxl",
+
+    # Nintendo (Switch*)
     "nx": "switch",
     "ns": "switch",
     "hac": "switch",
+    "lite": "switchlite",
     "hdh": "switchlite",
+    "switcho": "switcholed",
+    "oled": "switcholed",
     "heg": "switcholed",
     "procon": "procontroller",
     "joycons": "joycon",
-    "wup": "wiiu",
-    "rvl": "wii",
     "bee": "switch2",
+    "osm": "switch2",
     "s2": "switch2",
-    "joycons2": "joycon2"
+    "joycons2": "joycon2",
+
+    # Sega
+    "gg": "gamegear",
+    "ms": "mastersystem",
+
+    # Sony
+    "ps1": "playstation",
+    "ps1slim": "playstationslim",
+    "ps2": "playstation2",
+    "ps2slim": "playstation2slim",
+    "ps3": "playstation3",
+    "ps3slim": "playstation3slim",
+    "ps4": "playstation4",
+    "ps4slim": "playstation4slim",
+    "ps5": "playstation5",
+    "ps5slim": "playstation5slim",
+
+    # Misc
+    "swan": "wonderswan",
+    "ally": "rog-ally",
 }
 
 boards = {
