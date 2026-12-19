@@ -253,10 +253,16 @@ bits = {
 
 valid_3ds = {'3ds', '3dsxl', 'new3ds', 'new3dsxl', '2ds', 'new2dsxl'}
 
+IFIXIT_PH_WARNING = "\n[Avoid using IFixit PH Bits](https://hardware.hacks.guide/wiki/Ifixit_Situation)"
+
 def resolve_console(name: str) -> str:
     """Normalize console name and resolve to alias if applicable."""
     normalized = name.strip().lower()
     return alias.get(normalized, normalized)
+
+def bit_warning(phrase: str) -> str:
+    """Returns IFixit PH Bit warning inline"""
+    return IFIXIT_PH_WARNING if "PH" in bits.get(phrase, "") else ""
 
 class AssistanceHardware(commands.Cog):
     """
@@ -318,10 +324,9 @@ class AssistanceHardware(commands.Cog):
             )
             return
 
-        warning = "\n[Avoid using IFixit PH Bits](https://hardware.hacks.guide/wiki/Ifixit_Situation)" if "PH" in bits[device] else ""
         await simple_embed(
             ctx,
-            f"The screwdriver bits you need are `{bits[device]}`{warning}",
+            f"The screwdriver bits you need are `{bits[device]}`{bit_warning(device)}",
             color=discord.Color.gold()
         )
 
@@ -339,13 +344,11 @@ class AssistanceHardware(commands.Cog):
             await ctx.reply(embed=embed, delete_after=10)
             return
 
-        warning = "\n[Avoid using IFixit PH Bits](https://hardware.hacks.guide/wiki/Ifixit_Situation)" if "PH" in bits[device] else ""
-
         embed = discord.Embed(
             title=f"System: {title[device]}",
             color=discord.Color.blue(),
             description=(
-                f"To open the console you need: {bits[device]}{warning}\n"
+                f"To open the console you need: {bits[device]}{bit_warning(device)}\n"
                 "1. Inspect the motherboard visually for anything weird like crooked ribbons/broken connectors, corrosion, etc.\n"
                 "2. Unplug the camera and attempt boot, if it still pops:\n"
                 "3. Unplug the top lcd ribbon: if it still pops:\n"
