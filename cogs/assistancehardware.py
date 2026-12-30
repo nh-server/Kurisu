@@ -111,6 +111,7 @@ consoles = {
     'wonderswan': 'https://www.ifixit.com/Device/Bandai_WonderSwan',
     'rog-ally': 'https://www.ifixit.com/Device/Asus_ROG_Ally',
 }
+
 # Key must be lower case
 alias = {
     # Microsoft
@@ -137,7 +138,7 @@ alias = {
     "gbc": "gameboycolor",
     "color": "gameboycolor",
     "cgb": "gameboycolor",
-    "light": "gameboypocket",
+    "light": "gameboypocketlight",
     "mgb": "gameboypocket",
     "pocket": "gameboypocket",
     "gbm": "gameboymicro",
@@ -198,6 +199,7 @@ alias = {
     # Misc
     "swan": "wonderswan",
     "ally": "rog-ally",
+    "turbo": "turboexpress",
 }
 
 boards = {
@@ -232,7 +234,14 @@ title = {
 }
 
 bits = {
-    "dslite": "Y00, JIS 00",
+    "gameboy": "JIS 1 or PH 1, mostly Y1",
+    "gameboypocket": "JIS 1, Y1",
+    "gameboycolor": "JIS 1, Y1",
+    "gameboyadvance": "Y0, JIS 0",
+    "gameboyadvancesp": "Y0, JIS 0",
+    "gameboymicro": "Y00, JIS 00",
+    "ds": "Y0, JIS 0",
+    "dslite": "Y0, JIS 0",
     "dsi": "JIS 00",
     "dsixl": "JIS 00",
     "wiiu": "Y0, PH0, PH00",
@@ -247,40 +256,49 @@ bits = {
     "switcholed": "PH 00, Y00",
     "joycon": "PH 00, Y00",
     "procontroller": "PH 00, Y00",
-    "joycon2": "PH 0, PH00, Y00"
+    "joycon2": "PH 0, PH00, Y00",
+    "palmtx": "T6",
+    "vita2000": "PH 0",
+    "psp": "PH 00, PH000",
+    "pspgo": "JIS 000",
+    "turboexpress": "JIS 0, JIS 1",
+    "gamegear": "PH 1, GB 4.5",
+    "lynxII": "PH 1",
 }
 
 
-valid_3ds = {'3ds', '3dsxl', 'new3ds', 'new3dsxl', '2ds', 'new2dsxl'}
+valid_ds = {'3ds', '3dsxl', 'new3ds', 'new3dsxl', '2ds', 'new2dsxl'}
 
 IFIXIT_PH_WARNING = "\n[Avoid using IFixit PH Bits](https://hardware.hacks.guide/wiki/Ifixit_Situation)"
 
 DEFAULT_POP = (
     "1. Inspect the motherboard visually for anything weird like crooked ribbons/broken connectors, corrosion, etc.\n"
-    "2. Unplug the camera and attempt boot, if it still pops:\n"
-    "3. Unplug the top lcd ribbon: if it still pops:\n"
-    "4. Unplug the bottom lcd ribbon, if it still pops:\n"
-    "5. Unplug everything but required, if it still pops:\n"
-    "6. Reseat every required ribbon, if it still pops:\n"
-    "7. Likely misc ribbon or something else very bad."
+    "2. Unplug the camera and attempt boot.\n"
+    "3. Unplug the top LCD ribbon and attempt boot.\n"
+    "4. Unplug the bottom LCD ribbon and attempt boot.\n"
+    "5. Unplug everything except required components and attempt boot.\n"
+    "6. Reseat every required ribbon and attempt boot.\n"
+    "7. Likely misc ribbon or something else very bad. Ask in #hardware (With Pics)"
 )
 
 alt_pop = {
     "2ds": (
         "1. Inspect the motherboard visually for anything weird like crooked ribbons/broken connectors, corrosion, etc.\n"
-        "2. Unplug the camera and attempt boot, if it still pops:\n"
-        "3. Unplug both lcd data ribbons `(Both are required for the lcd to function)`, if it still pops:\n"
-        "4. Unplug everything but required, if it still pops:\n"
-        "5. Reseat every required ribbon, if it still pops:\n"
-        "6. Likely something else very bad."
+        "2. Unplug outer camera and attempt boot.\n"
+        "3. Unplug both LCD data ribbons `(Both are required for the LCD to function)`, and attempt boot.\n"
+        "4. Unplug everything except required components, and attempt boot.\n"
+        "5. Reseat all other components, including WiFi module (if present), and attempt boot.\n"
+        "6. Likely something else very bad. Ask in #hardware (With Pics)."
     ),
     "new2dsxl": (
         "1. Inspect the motherboard visually for anything weird like crooked ribbons/broken connectors, corrosion, etc.\n"
-        "2. Unplug the camera and attempt boot, if it still pops:\n"
-        "3. Unplug the bottom lcd ribbon `(The top lcd ribbon is required to boot)`, if it still pops:\n"
-        "4. Unplug everything but required, if it still pops:\n"
-        "5. Reseat every required ribbon, if it still pops:\n"
-        "6. Likely misc ribbon or something else very bad."
+        "2. Unplug outer camera and attempt boot.\n"
+        "3. Unplug inner camera and attempt boot.\n"
+        "2. Inspect friction connectors for damage, including bending, and attempt boot. `.hw friction` for more info on the connectors.\n"
+        "4. Unplug everything except required components, and attempt boot.\n"
+        "5. Reseat all remaining components, and if it still pops:\n"
+        "6. Likely something else very bad. Ask in #hardware (With Pics).\n"
+        "7. Pray"
     ),
 }
 
@@ -315,16 +333,6 @@ class AssistanceHardware(commands.Cog):
             await ctx.send(f'{ctx.author.mention}, if you wish to view the '
                            f'complete list of tutorials, send `.help hardware` to me in a {self.bot.channels["bot-cmds"]}.',
                            delete_after=10)
-
-    @commands.dynamic_cooldown(KurisuCooldown(1, 5), commands.BucketType.channel)
-    @commands.command()
-    async def fix(self, ctx: KurisuContext, console=''):
-        """Links to one of multiple ifixit guides"""
-        device = resolve_console(console)
-        if device in consoles:
-            await simple_embed(ctx, consoles[device], color=discord.Color.blue())
-        else:
-            await simple_embed(ctx, "Invalid console, see https://www.ifixit.com/Device/Game_Console", color=discord.Color.red())
 
     @commands.dynamic_cooldown(KurisuCooldown(1, 5), commands.BucketType.channel)
     @commands.command()
@@ -368,9 +376,9 @@ class AssistanceHardware(commands.Cog):
         """Fix popping issue for the given console."""
         device = resolve_console(console)
 
-        if device not in valid_3ds:
+        if device not in valid_ds:
             embed = discord.Embed(
-                description=f"{ctx.author.mention}, Valid options are `{', '.join(valid_3ds)}",
+                description=f"{ctx.author.mention}, Valid options are `{', '.join(valid_ds)}",
                 color=discord.Color.red(),
             )
             await ctx.reply(embed=embed, delete_after=10)
