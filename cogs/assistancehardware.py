@@ -239,7 +239,7 @@ bits = {
     "gameboycolor": "JIS 1, Y1",
     "gameboyadvance": "Y0, JIS 0",
     "gameboyadvancesp": "Y0, JIS 0",
-    "gameboymicro":"Y00, JIS 00",
+    "gameboymicro": "Y00, JIS 00",
     "ds": "Y0, JIS 0",
     "dslite": "Y0, JIS 0",
     "dsi": "JIS 00",
@@ -333,7 +333,6 @@ class AssistanceHardware(commands.Cog):
             await ctx.send(f'{ctx.author.mention}, if you wish to view the '
                            f'complete list of tutorials, send `.help hardware` to me in a {self.bot.channels["bot-cmds"]}.',
                            delete_after=10)
-
 
     @commands.dynamic_cooldown(KurisuCooldown(1, 5), commands.BucketType.channel)
     @commands.command()
