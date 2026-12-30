@@ -17,6 +17,102 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 # Key must be lower case
+consoles = {
+    # Microsoft
+    'xbox': 'https://www.ifixit.com/Device/Xbox',
+    'xbox360': 'https://www.ifixit.com/Device/Xbox_360',
+    'xbox360s': 'https://www.ifixit.com/Device/Xbox_360_S',
+    'xbox360e': 'https://www.ifixit.com/Device/Xbox_360_E',
+    'xbox1': 'https://www.ifixit.com/Device/Xbox_One',
+    'xbox1s': 'https://www.ifixit.com/Device/Xbox_One_S',
+    'xbox1sdigital': 'https://www.ifixit.com/Device/Xbox_One_S_All_Digital_Edition',
+    'xbox1x': 'https://www.ifixit.com/Device/Xbox_One_X',
+    'xboxseriess': 'https://www.ifixit.com/Device/Xbox_Series_S',
+    'xboxseriesx': 'https://www.ifixit.com/Device/Xbox_Series_X',
+
+    # Nintendo
+    'nes': 'https://www.ifixit.com/Device/Nintendo_Entertainment_System',
+    'snes': 'https://www.ifixit.com/Device/Super_Nintendo',
+    'n64': 'https://www.ifixit.com/Device/Nintendo_64',
+    'gamecube': 'https://www.ifixit.com/Device/Nintendo_GameCube',
+    'famicondisk': 'https://www.ifixit.com/Device/Nintendo_Famicom_Disk_System',
+    'famicon': 'https://www.ifixit.com/Device/Nintendo_Family_Computer_%28Famicom%29',
+    'wii': 'https://www.ifixit.com/Device/Nintendo_Wii',
+    'wiifamily': 'https://www.ifixit.com/Device/Nintendo_Wii_2011',
+    'wiimini': 'https://www.ifixit.com/Device/Nintendo_Wii_mini',
+    'wiiu': 'https://www.ifixit.com/Device/Nintendo_Wii_U',
+    'gameboy': 'https://www.ifixit.com/Device/Game_Boy',
+    'gameboyadvance': 'https://www.ifixit.com/Device/Game_Boy_Advance',
+    'gameboyadvancesp': 'https://www.ifixit.com/Device/Nintendo_Game_Boy_Advance_SP',
+    'gameboycolor': 'https://www.ifixit.com/Device/Game_Boy_Color',
+    'gameboymicro': 'https://www.ifixit.com/Device/Game_Boy_Micro',
+    'gameboypocket': 'https://www.ifixit.com/Device/Game_Boy_Pocket',
+    'ds': 'https://www.ifixit.com/Device/Nintendo_DS',
+    'dslite': 'https://www.ifixit.com/Device/Nintendo_DS_Lite',
+    'dsi': 'https://www.ifixit.com/Device/Nintendo_DSi',
+    'dsixl': 'https://www.ifixit.com/Device/Nintendo_DSi_XL',
+    '2ds': 'https://www.ifixit.com/Device/Nintendo_2DS',
+    '3ds': 'https://www.ifixit.com/Device/Nintendo_3DS',
+    '3dsxl': 'https://www.ifixit.com/Device/Nintendo_3DS_XL',
+    'new3ds': 'https://www.ifixit.com/Device/Nintendo_3DS_2015',
+    'new3dsxl': 'https://www.ifixit.com/Device/Nintendo_3DS_XL_2015',
+    'new2dsxl': 'https://www.ifixit.com/Device/New_Nintendo_2DS_XL',
+    'switch': 'https://www.ifixit.com/Device/Nintendo_Switch',
+    'switcholed': 'https://www.ifixit.com/Device/Nintendo_Switch_OLED_Model',
+    'switchlite': 'https://www.ifixit.com/Device/Nintendo_Switch_Lite',
+    'joycon': 'https://www.ifixit.com/Device/Joy-Con',
+    'procontroller': 'https://www.ifixit.com/Device/Switch_Pro_Controller',
+    'gamewatch': 'https://www.ifixit.com/Device/Game_Watch_Nintendo',
+    'gameboylight': 'https://www.ifixit.com/Device/Game_Boy_Light',
+    "joycon2": "https://www.ifixit.com/Device/Nintendo_Switch_2_Joy-Con",
+    "switch2": "https://www.ifixit.com/Device/Nintendo_Switch_2",
+
+    # Sega
+    'segacd': 'https://www.ifixit.com/Device/Sega_CD',
+    'dreamcast': 'https://www.ifixit.com/Device/Sega_Dreamcast',
+    'gamegear': 'https://www.ifixit.com/Device/Sega_Game_Gear',
+    'genesis': 'https://www.ifixit.com/Device/Sega_Genesis',
+    'genesis2': 'https://www.ifixit.com/Device/Sega_Genesis_II',
+    'saturn': 'https://www.ifixit.com/Device/Sega_Saturn',
+    'genesis3': 'https://www.ifixit.com/Device/Sega_genesis_3',
+    'mastersystem': 'https://www.ifixit.com/Device/Sega_Master_System',
+    'mastersystem2': 'https://www.ifixit.com/Device/Sega_Master_System_II',
+    'nomad': 'https://www.ifixit.com/Device/Sega_Nomad',
+
+    # Sony
+    'playstation': 'https://www.ifixit.com/Device/PlayStation',
+    'playstation2': 'https://www.ifixit.com/Device/PlayStation_2',
+    'playstation2slim': 'https://www.ifixit.com/Device/PlayStation_2_Slimline',
+    'playstation2slim75x': 'https://www.ifixit.com/Device/PlayStation_2_Slimline_SCPH-7500x',
+    'playstation2slime9x': 'https://www.ifixit.com/Device/PlayStation_2_Slimline_SCPH-9000X',
+    'playstation3': 'https://www.ifixit.com/Device/PlayStation_3',
+    'playstation3slim': 'https://www.ifixit.com/Device/PlayStation_3_Slim',
+    'playstation3superslim': 'https://www.ifixit.com/Device/PlayStation_3_Super_Slim',
+    'playstation4': 'https://www.ifixit.com/Device/PlayStation_4',
+    'playstation4slim': 'https://www.ifixit.com/Device/PlayStation_4_Slim',
+    'playstation4pro': 'https://www.ifixit.com/Device/PlayStation_4_Pro',
+    'playstation5': 'https://www.ifixit.com/Device/PlayStation_5',
+    'playstation5slim': 'https://www.ifixit.com/Device/PlayStation_5_Slim',
+    'playstationslim': 'https://www.ifixit.com/Device/PlayStation_One',
+    'pspe': 'https://www.ifixit.com/Device/PSP_E1000',
+    'vita': 'https://www.ifixit.com/Device/PlayStation_Vita',
+    'psportal': 'https://www.ifixit.com/Device/PlayStation_Portal',
+    'vitaslim': 'https://www.ifixit.com/Device/PS_Vita_Slim',
+    'psp1000': 'https://www.ifixit.com/Device/PSP_1000',
+    'psp2000': 'https://www.ifixit.com/Device/PSP_2000',
+    'psp3000': 'https://www.ifixit.com/Device/PSP_3000',
+    'pspgo': 'https://www.ifixit.com/Device/PSP_Go',
+
+    # Steam
+    'steamdeck': 'https://www.ifixit.com/Device/Steam_Deck',
+    'steamdeckoled': 'https://www.ifixit.com/Device/Steam_Deck_OLED',
+
+    # Misc
+    'wonderswan': 'https://www.ifixit.com/Device/Bandai_WonderSwan',
+    'rog-ally': 'https://www.ifixit.com/Device/Asus_ROG_Ally',
+}
+
+# Key must be lower case
 alias = {
     # Microsoft
     "xboxone": "xbox1",
@@ -42,7 +138,7 @@ alias = {
     "gbc": "gameboycolor",
     "color": "gameboycolor",
     "cgb": "gameboycolor",
-    "light": "gameboypocket",
+    "light": "gameboypocketlight",
     "mgb": "gameboypocket",
     "pocket": "gameboypocket",
     "gbm": "gameboymicro",
@@ -103,6 +199,7 @@ alias = {
     # Misc
     "swan": "wonderswan",
     "ally": "rog-ally",
+    "turbo": "turboexpress",
 }
 
 boards = {
@@ -137,7 +234,14 @@ title = {
 }
 
 bits = {
-    "dslite": "Y00, JIS 00",
+    "gameboy": "JIS 1 or PH 1, most the time Y1",
+    "gameboypocket": "JIS 1, Y1",
+    "gameboycolor": "JIS 1, Y1",
+    "gameboyadvance": "Y0, JIS 0",
+    "gameboyadvancesp": "Y0, JIS 0",
+    "gameboymicro":"Y00, JIS 00",
+    "ds": "Y0, JIS 0",
+    "dslite": "Y0, JIS 0",
     "dsi": "JIS 00",
     "dsixl": "JIS 00",
     "wiiu": "Y0, PH0, PH00",
@@ -152,7 +256,14 @@ bits = {
     "switcholed": "PH 00, Y00",
     "joycon": "PH 00, Y00",
     "procontroller": "PH 00, Y00",
-    "joycon2": "PH 0, PH00, Y00"
+    "joycon2": "PH 0, PH00, Y00",
+    "palmtx": "T6",
+    "vita2000": "PH 0",
+    "psp": "PH 00, PH000",
+    "pspgo": "JIS 000",
+    "turboexpress": "JIS 0, JIS 1",
+    "gamegear": "PH 1, GB 4.5",
+    "lynxII": "PH 1",
 }
 
 
@@ -183,10 +294,10 @@ alt_pop = {
         "1. Inspect the motherboard visually for anything weird like crooked ribbons/broken connectors, corrosion, etc.\n"
         "2. Unplug outer camera and attempt boot, and attempt boot.\n"
         "3. Unplug inner camera and attempt boot, and attempt boot.\n"
-        "2. Inspect Friction connectors for damage, bent up `.hw friction` for more info., and attempt boot.\n"
+        "2. Inspect Friction connectors for damage, bent up, and attempt boot. `.hw friction` for more info on the connectors.\n"
         "4. Unplug everything but required, and attempt boot.\n"
         "5. Reseat everything left if it still pops:\n"
-        "6. Likely something else very bad. Ask in #hardware (With Pics)."
+        "6. Likely something else very bad. Ask in #hardware (With Pics).\n"
         "7. Pray"
     ),
 }
