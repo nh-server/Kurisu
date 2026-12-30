@@ -12,4 +12,4 @@ For supported countries check out [Wurm's site](<https://shop.wurmforge.com/?utm
 - EU Buyers: Customs is really slow with these, orders can take upwards of a month or more.
 - HK/Chinese Buyers: Sino no longer allows sales to your country, effective June 16th 2025.
 
-Read more here and how to test yours: [Guide/Batteries](https://hardware.hacks.guide/wiki/Guides/Batteries)
+More info, and how to test your battery, here: [Guide/Batteries](https://hardware.hacks.guide/wiki/Guides/Batteries)

@@ -234,7 +234,7 @@ title = {
 }
 
 bits = {
-    "gameboy": "JIS 1 or PH 1, most the time Y1",
+    "gameboy": "JIS 1 or PH 1, mostly Y1",
     "gameboypocket": "JIS 1, Y1",
     "gameboycolor": "JIS 1, Y1",
     "gameboyadvance": "Y0, JIS 0",
@@ -274,9 +274,9 @@ IFIXIT_PH_WARNING = "\n[Avoid using IFixit PH Bits](https://hardware.hacks.guide
 DEFAULT_POP = (
     "1. Inspect the motherboard visually for anything weird like crooked ribbons/broken connectors, corrosion, etc.\n"
     "2. Unplug the camera and attempt boot.\n"
-    "3. Unplug the top lcd ribbon nd attempt boot.\n"
-    "4. Unplug the bottom lcd ribbon and attempt boot.\n"
-    "5. Unplug everything but required and attempt boot.\n"
+    "3. Unplug the top LCD ribbon and attempt boot.\n"
+    "4. Unplug the bottom LCD ribbon and attempt boot.\n"
+    "5. Unplug everything except required components and attempt boot.\n"
     "6. Reseat every required ribbon and attempt boot.\n"
     "7. Likely misc ribbon or something else very bad. Ask in #hardware (With Pics)"
 )
@@ -284,19 +284,19 @@ DEFAULT_POP = (
 alt_pop = {
     "2ds": (
         "1. Inspect the motherboard visually for anything weird like crooked ribbons/broken connectors, corrosion, etc.\n"
-        "2. Unplug outer camera and attempt boot, and attempt boot.\n"
-        "3. Unplug both lcd data ribbons `(Both are required for the lcd to function)`, and attempt boot.\n"
-        "4. Unplug everything but required, and attempt boot.\n"
-        "5. Reseat everything left, including WIFI Module (if exists), and attempt boot.\n"
+        "2. Unplug outer camera and attempt boot.\n"
+        "3. Unplug both LCD data ribbons `(Both are required for the LCD to function)`, and attempt boot.\n"
+        "4. Unplug everything except required components, and attempt boot.\n"
+        "5. Reseat all other components, including WiFi module (if present), and attempt boot.\n"
         "6. Likely something else very bad. Ask in #hardware (With Pics)."
     ),
     "new2dsxl": (
         "1. Inspect the motherboard visually for anything weird like crooked ribbons/broken connectors, corrosion, etc.\n"
-        "2. Unplug outer camera and attempt boot, and attempt boot.\n"
-        "3. Unplug inner camera and attempt boot, and attempt boot.\n"
-        "2. Inspect Friction connectors for damage, bent up, and attempt boot. `.hw friction` for more info on the connectors.\n"
-        "4. Unplug everything but required, and attempt boot.\n"
-        "5. Reseat everything left if it still pops:\n"
+        "2. Unplug outer camera and attempt boot.\n"
+        "3. Unplug inner camera and attempt boot.\n"
+        "2. Inspect friction connectors for damage, including bending, and attempt boot. `.hw friction` for more info on the connectors.\n"
+        "4. Unplug everything except required components, and attempt boot.\n"
+        "5. Reseat all remaining components, and if it still pops:\n"
         "6. Likely something else very bad. Ask in #hardware (With Pics).\n"
         "7. Pray"
     ),
